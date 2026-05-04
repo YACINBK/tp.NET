@@ -1,0 +1,24 @@
+@model Movie
+
+@{
+    ViewData["Title"] = "Supprimer film";
+}
+
+<h1>Supprimer film</h1>
+
+<p>Confirmer la suppression de ce film ?</p>
+
+<dl>
+    <dt>Titre</dt>
+    <dd>@Html.DisplayFor(model => model.Title)</dd>
+    <dt>Genre</dt>
+    <dd>@Html.DisplayFor(model => model.Genre)</dd>
+    <dt>Producteur</dt>
+    <dd>@Html.DisplayFor(model => model.Producer!.Name)</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Supprimer</button>
+    <a asp-action="Index">Retour</a>
+</form>

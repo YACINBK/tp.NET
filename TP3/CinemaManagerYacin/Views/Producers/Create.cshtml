@@ -1,0 +1,31 @@
+@model Producer
+
+@{
+    ViewData["Title"] = "Nouveau producteur";
+}
+
+<h1>Nouveau producteur</h1>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly"></div>
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+    <div>
+        <label asp-for="Nationality"></label>
+        <input asp-for="Nationality" />
+        <span asp-validation-for="Nationality"></span>
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <button type="submit">Créer</button>
+</form>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

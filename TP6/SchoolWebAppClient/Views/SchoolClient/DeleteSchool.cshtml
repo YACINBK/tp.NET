@@ -1,0 +1,30 @@
+@model SchoolClient
+
+@{
+    ViewData["Title"] = "Supprimer école";
+}
+
+<h1>Supprimer école</h1>
+
+<p>Confirmer la suppression de cette école ?</p>
+
+<dl>
+    <dt>Nom</dt>
+    <dd>@Html.DisplayFor(model => model.Name)</dd>
+    <dt>Sections</dt>
+    <dd>@Html.DisplayFor(model => model.Sections)</dd>
+    <dt>Ville</dt>
+    <dd>@Html.DisplayFor(model => model.City)</dd>
+    <dt>Directeur</dt>
+    <dd>@Html.DisplayFor(model => model.Director)</dd>
+    <dt>Rating</dt>
+    <dd>@Html.DisplayFor(model => model.Rating)</dd>
+    <dt>WebSite</dt>
+    <dd>@Html.DisplayFor(model => model.WebSite)</dd>
+</dl>
+
+<form asp-action="DeleteSchool">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Supprimer</button>
+    <a asp-action="GetAllSchools">Retour</a>
+</form>

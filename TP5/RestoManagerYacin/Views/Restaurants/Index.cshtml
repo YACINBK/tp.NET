@@ -1,0 +1,46 @@
+@model IEnumerable<Restaurant>
+
+@{
+    ViewData["Title"] = "Restaurants";
+}
+
+<h1>Restaurants</h1>
+
+<p>
+    <a asp-action="Create">Nouveau restaurant</a>
+    <a asp-controller="Proprietaires" asp-action="Index">Propriétaires</a>
+    <a asp-controller="Avis" asp-action="Index">Avis</a>
+    <a asp-action="AvisParRestaurantNavigation">Avis par navigation</a>
+    <a asp-action="RestaurantsAvecBonneMoyenne">Moyenne >= 3,5</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Spécialité</th>
+            <th>Ville</th>
+            <th>Tél</th>
+            <th>Propriétaire</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NomResto)</td>
+            <td>@Html.DisplayFor(modelItem => item.Specialite)</td>
+            <td>@Html.DisplayFor(modelItem => item.Ville)</td>
+            <td>@Html.DisplayFor(modelItem => item.Tel)</td>
+            <td>@Html.DisplayFor(modelItem => item.LeProprio!.Nom)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CodeResto">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.CodeResto">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.CodeResto">Supprimer</a>
+                <a asp-action="AvisByRestaurant" asp-route-id="@item.CodeResto">Avis LINQ</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

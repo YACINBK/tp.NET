@@ -1,0 +1,49 @@
+@model Hotel
+
+@{
+    ViewData["Title"] = "Détails hôtel";
+}
+
+<h1>Détails hôtel</h1>
+
+<dl>
+    <dt>Nom</dt>
+    <dd>@Html.DisplayFor(model => model.Nom)</dd>
+    <dt>Étoiles</dt>
+    <dd>@Html.DisplayFor(model => model.Etoiles)</dd>
+    <dt>Ville</dt>
+    <dd>@Html.DisplayFor(model => model.Ville)</dd>
+    <dt>Pays</dt>
+    <dd>@Html.DisplayFor(model => model.Pays)</dd>
+    <dt>Site Web</dt>
+    <dd>@Html.DisplayFor(model => model.SiteWeb)</dd>
+    <dt>Tél</dt>
+    <dd>@Html.DisplayFor(model => model.Tel)</dd>
+</dl>
+
+<h2>Appréciations</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom Personne</th>
+            <th>Commentaire</th>
+            <th>Note</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var appreciation in Model.Appreciations ?? Enumerable.Empty<Appreciation>())
+{
+        <tr>
+            <td>@appreciation.NomPers</td>
+            <td>@appreciation.Commentaire</td>
+            <td>@appreciation.Note</td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+    <a asp-action="Index">Retour</a>
+</p>

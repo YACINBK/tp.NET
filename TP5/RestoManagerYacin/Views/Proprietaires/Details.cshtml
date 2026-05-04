@@ -1,0 +1,43 @@
+@model Proprietaire
+
+@{
+    ViewData["Title"] = "Détails propriétaire";
+}
+
+<h1>Détails propriétaire</h1>
+
+<dl>
+    <dt>Nom</dt>
+    <dd>@Html.DisplayFor(model => model.Nom)</dd>
+    <dt>Email</dt>
+    <dd>@Html.DisplayFor(model => model.Email)</dd>
+    <dt>Gsm</dt>
+    <dd>@Html.DisplayFor(model => model.Gsm)</dd>
+</dl>
+
+<h2>Restaurants</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Spécialité</th>
+            <th>Ville</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var restaurant in Model.LesRestos ?? Enumerable.Empty<Restaurant>())
+{
+        <tr>
+            <td>@restaurant.NomResto</td>
+            <td>@restaurant.Specialite</td>
+            <td>@restaurant.Ville</td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Numero">Modifier</a>
+    <a asp-action="Index">Retour</a>
+</p>

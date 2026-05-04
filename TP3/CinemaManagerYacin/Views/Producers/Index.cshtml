@@ -1,0 +1,41 @@
+@model IEnumerable<Producer>
+
+@{
+    ViewData["Title"] = "Producteurs";
+}
+
+<h1>Producteurs</h1>
+
+<p>
+    <a asp-action="Create">Nouveau producteur</a>
+    <a asp-controller="Movies" asp-action="Index">Films</a>
+    <a asp-action="ProdsAndTheirMovies">Producteurs et films</a>
+    <a asp-action="ProdsAndTheirMovies_UsingModel">Jointure modèle</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Nationalité</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.Nationality)</td>
+            <td>@Html.DisplayFor(modelItem => item.Email)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.Id">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                <a asp-action="MyMovies" asp-route-id="@item.Id">Ses films</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

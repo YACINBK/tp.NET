@@ -1,0 +1,30 @@
+@model Movie
+
+@{
+    ViewData["Title"] = "Nouveau film";
+}
+
+<h1>Nouveau film</h1>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly"></div>
+    <div>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title"></span>
+    </div>
+    <div>
+        <label asp-for="Genre"></label>
+        <input asp-for="Genre" />
+        <span asp-validation-for="Genre"></span>
+    </div>
+    <div>
+        <label asp-for="ProducerId"></label>
+        <select asp-for="ProducerId" asp-items="ViewBag.ProducerId"></select>
+    </div>
+    <button type="submit">Créer</button>
+</form>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

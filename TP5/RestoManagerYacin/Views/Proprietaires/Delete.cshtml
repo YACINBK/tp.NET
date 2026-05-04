@@ -1,0 +1,24 @@
+@model Proprietaire
+
+@{
+    ViewData["Title"] = "Supprimer propriétaire";
+}
+
+<h1>Supprimer propriétaire</h1>
+
+<p>Confirmer la suppression de ce propriétaire ?</p>
+
+<dl>
+    <dt>Nom</dt>
+    <dd>@Html.DisplayFor(model => model.Nom)</dd>
+    <dt>Email</dt>
+    <dd>@Html.DisplayFor(model => model.Email)</dd>
+    <dt>Gsm</dt>
+    <dd>@Html.DisplayFor(model => model.Gsm)</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Numero" />
+    <button type="submit">Supprimer</button>
+    <a asp-action="Index">Retour</a>
+</form>

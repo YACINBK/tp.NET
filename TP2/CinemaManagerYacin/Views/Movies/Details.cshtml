@@ -1,0 +1,21 @@
+@model Movie
+
+@{
+    ViewData["Title"] = "Détails film";
+}
+
+<h1>Détails film</h1>
+
+<dl>
+    <dt>Titre</dt>
+    <dd>@Html.DisplayFor(model => model.Title)</dd>
+    <dt>Genre</dt>
+    <dd>@Html.DisplayFor(model => model.Genre)</dd>
+    <dt>Producteur</dt>
+    <dd>@Html.DisplayFor(model => model.Producer!.Name)</dd>
+</dl>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+    <a asp-action="Index">Retour</a>
+</p>

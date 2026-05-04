@@ -1,0 +1,35 @@
+@model Restaurant
+
+@{
+    ViewData["Title"] = "Nouveau restaurant";
+}
+
+<h1>Nouveau restaurant</h1>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly"></div>
+    <div>
+        <label asp-for="NomResto"></label>
+        <input asp-for="NomResto" />
+        <span asp-validation-for="NomResto"></span>
+    </div>
+    <div>
+        <label asp-for="Ville"></label>
+        <input asp-for="Ville" />
+        <span asp-validation-for="Ville"></span>
+    </div>
+    <div>
+        <label asp-for="Tel"></label>
+        <input asp-for="Tel" />
+        <span asp-validation-for="Tel"></span>
+    </div>
+    <div>
+        <label asp-for="NumProp"></label>
+        <select asp-for="NumProp" asp-items="ViewBag.NumProp"></select>
+    </div>
+    <button type="submit">Créer</button>
+</form>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

@@ -1,0 +1,33 @@
+@model IEnumerable<ProdMovie>
+
+@{
+    ViewData["Title"] = "Jointure producteurs films";
+}
+
+<h1>Jointure producteurs films</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Producteur</th>
+            <th>Nationalité</th>
+            <th>Film</th>
+            <th>Genre</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.pName</td>
+            <td>@item.pNat</td>
+            <td>@item.mTitle</td>
+            <td>@item.mGenre</td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

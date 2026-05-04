@@ -1,0 +1,36 @@
+@model IEnumerable<Restaurant>
+
+@{
+    ViewData["Title"] = "Avis par restaurant";
+}
+
+<h1>Avis par restaurant</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Restaurant</th>
+            <th>Nom Personne</th>
+            <th>Note</th>
+            <th>Commentaire</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var restaurant in Model)
+{
+    foreach (var avis in restaurant.LesAvis ?? Enumerable.Empty<Avis>())
+    {
+        <tr>
+            <td>@restaurant.NomResto</td>
+            <td>@avis.NomPersonne</td>
+            <td>@avis.Note</td>
+            <td>@avis.Commentaire</td>
+        </tr>
+    }
+}
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

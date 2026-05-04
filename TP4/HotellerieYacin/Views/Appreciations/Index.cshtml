@@ -1,0 +1,40 @@
+@model IEnumerable<Appreciation>
+
+@{
+    ViewData["Title"] = "Appréciations";
+}
+
+<h1>Appréciations</h1>
+
+<p>
+    <a asp-action="Create">Nouvelle appréciation</a>
+    <a asp-controller="Hotels" asp-action="Index">Hôtels</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom Personne</th>
+            <th>Commentaire</th>
+            <th>Note</th>
+            <th>Hôtel</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.NomPers)</td>
+            <td>@Html.DisplayFor(modelItem => item.Commentaire)</td>
+            <td>@Html.DisplayFor(modelItem => item.Note)</td>
+            <td>@Html.DisplayFor(modelItem => item.Hotel!.Nom)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a>
+                <a asp-action="Details" asp-route-id="@item.Id">Détails</a>
+                <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

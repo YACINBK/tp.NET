@@ -1,0 +1,45 @@
+@model IEnumerable<SchoolClient>
+
+@{
+    ViewData["Title"] = "Recherche école";
+}
+
+<h1>Recherche école</h1>
+
+<form asp-action="GetSchoolByName" method="get">
+    <p>
+        Nom:
+        <input type="text" name="name" value="@ViewData["name"]" />
+        <input type="submit" value="Find" />
+    </p>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Sections</th>
+            <th>Ville</th>
+            <th>Directeur</th>
+            <th>Rating</th>
+            <th>WebSite</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.Sections)</td>
+            <td>@Html.DisplayFor(modelItem => item.City)</td>
+            <td>@Html.DisplayFor(modelItem => item.Director)</td>
+            <td>@Html.DisplayFor(modelItem => item.Rating)</td>
+            <td>@Html.DisplayFor(modelItem => item.WebSite)</td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="GetAllSchools">Retour</a>
+</p>

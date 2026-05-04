@@ -1,0 +1,23 @@
+@model Appreciation
+
+@{
+    ViewData["Title"] = "Détails appréciation";
+}
+
+<h1>Détails appréciation</h1>
+
+<dl>
+    <dt>Nom Personne</dt>
+    <dd>@Html.DisplayFor(model => model.NomPers)</dd>
+    <dt>Commentaire</dt>
+    <dd>@Html.DisplayFor(model => model.Commentaire)</dd>
+    <dt>Note</dt>
+    <dd>@Html.DisplayFor(model => model.Note)</dd>
+    <dt>Hôtel</dt>
+    <dd>@Html.DisplayFor(model => model.Hotel!.Nom)</dd>
+</dl>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+    <a asp-action="Index">Retour</a>
+</p>

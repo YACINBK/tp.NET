@@ -1,0 +1,31 @@
+@model IEnumerable<RestaurantMoyenneViewModel>
+
+@{
+    ViewData["Title"] = "Restaurants bien notés";
+}
+
+<h1>Restaurants bien notés</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Ville</th>
+            <th>Moyenne</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.NomResto</td>
+            <td>@item.Ville</td>
+            <td>@item.Moyenne.ToString("0.00")</td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

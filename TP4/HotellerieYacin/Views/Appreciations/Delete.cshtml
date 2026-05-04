@@ -1,0 +1,26 @@
+@model Appreciation
+
+@{
+    ViewData["Title"] = "Supprimer appréciation";
+}
+
+<h1>Supprimer appréciation</h1>
+
+<p>Confirmer la suppression de cette appréciation ?</p>
+
+<dl>
+    <dt>Nom Personne</dt>
+    <dd>@Html.DisplayFor(model => model.NomPers)</dd>
+    <dt>Commentaire</dt>
+    <dd>@Html.DisplayFor(model => model.Commentaire)</dd>
+    <dt>Note</dt>
+    <dd>@Html.DisplayFor(model => model.Note)</dd>
+    <dt>Hôtel</dt>
+    <dd>@Html.DisplayFor(model => model.Hotel!.Nom)</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Supprimer</button>
+    <a asp-action="Index">Retour</a>
+</form>

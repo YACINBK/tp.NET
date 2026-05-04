@@ -1,0 +1,47 @@
+@model Restaurant
+
+@{
+    ViewData["Title"] = "Détails restaurant";
+}
+
+<h1>Détails restaurant</h1>
+
+<dl>
+    <dt>Nom</dt>
+    <dd>@Html.DisplayFor(model => model.NomResto)</dd>
+    <dt>Spécialité</dt>
+    <dd>@Html.DisplayFor(model => model.Specialite)</dd>
+    <dt>Ville</dt>
+    <dd>@Html.DisplayFor(model => model.Ville)</dd>
+    <dt>Tél</dt>
+    <dd>@Html.DisplayFor(model => model.Tel)</dd>
+    <dt>Propriétaire</dt>
+    <dd>@Html.DisplayFor(model => model.LeProprio!.Nom)</dd>
+</dl>
+
+<h2>Avis</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom Personne</th>
+            <th>Note</th>
+            <th>Commentaire</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var avis in Model.LesAvis ?? Enumerable.Empty<Avis>())
+{
+        <tr>
+            <td>@avis.NomPersonne</td>
+            <td>@avis.Note</td>
+            <td>@avis.Commentaire</td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.CodeResto">Modifier</a>
+    <a asp-action="Index">Retour</a>
+</p>

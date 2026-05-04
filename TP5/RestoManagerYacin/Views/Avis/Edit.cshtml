@@ -1,0 +1,36 @@
+@model Avis
+
+@{
+    ViewData["Title"] = "Modifier avis";
+}
+
+<h1>Modifier avis</h1>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="CodeAvis" />
+    <div>
+        <label asp-for="NomPersonne"></label>
+        <input asp-for="NomPersonne" />
+        <span asp-validation-for="NomPersonne"></span>
+    </div>
+    <div>
+        <label asp-for="Note"></label>
+        <input asp-for="Note" />
+        <span asp-validation-for="Note"></span>
+    </div>
+    <div>
+        <label asp-for="Commentaire"></label>
+        <textarea asp-for="Commentaire"></textarea>
+        <span asp-validation-for="Commentaire"></span>
+    </div>
+    <div>
+        <label asp-for="NumResto"></label>
+        <select asp-for="NumResto" asp-items="ViewBag.NumResto"></select>
+    </div>
+    <button type="submit">Enregistrer</button>
+</form>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

@@ -1,0 +1,47 @@
+@model Hotel
+
+@{
+    ViewData["Title"] = "Modifier hôtel";
+}
+
+<h1>Modifier hôtel</h1>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="Id" />
+    <div>
+        <label asp-for="Nom"></label>
+        <input asp-for="Nom" />
+        <span asp-validation-for="Nom"></span>
+    </div>
+    <div>
+        <label asp-for="Etoiles"></label>
+        <input asp-for="Etoiles" />
+        <span asp-validation-for="Etoiles"></span>
+    </div>
+    <div>
+        <label asp-for="Ville"></label>
+        <input asp-for="Ville" />
+        <span asp-validation-for="Ville"></span>
+    </div>
+    <div>
+        <label asp-for="Pays"></label>
+        <input asp-for="Pays" />
+        <span asp-validation-for="Pays"></span>
+    </div>
+    <div>
+        <label asp-for="SiteWeb"></label>
+        <input asp-for="SiteWeb" />
+        <span asp-validation-for="SiteWeb"></span>
+    </div>
+    <div>
+        <label asp-for="Tel"></label>
+        <input asp-for="Tel" />
+        <span asp-validation-for="Tel"></span>
+    </div>
+    <button type="submit">Enregistrer</button>
+</form>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

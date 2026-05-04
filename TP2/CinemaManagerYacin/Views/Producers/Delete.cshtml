@@ -1,0 +1,24 @@
+@model Producer
+
+@{
+    ViewData["Title"] = "Supprimer producteur";
+}
+
+<h1>Supprimer producteur</h1>
+
+<p>Confirmer la suppression de ce producteur ?</p>
+
+<dl>
+    <dt>Nom</dt>
+    <dd>@Html.DisplayFor(model => model.Name)</dd>
+    <dt>Nationalité</dt>
+    <dd>@Html.DisplayFor(model => model.Nationality)</dd>
+    <dt>Email</dt>
+    <dd>@Html.DisplayFor(model => model.Email)</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Supprimer</button>
+    <a asp-action="Index">Retour</a>
+</form>

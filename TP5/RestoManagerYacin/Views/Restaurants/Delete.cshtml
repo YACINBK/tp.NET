@@ -1,0 +1,28 @@
+@model Restaurant
+
+@{
+    ViewData["Title"] = "Supprimer restaurant";
+}
+
+<h1>Supprimer restaurant</h1>
+
+<p>Confirmer la suppression de ce restaurant ?</p>
+
+<dl>
+    <dt>Nom</dt>
+    <dd>@Html.DisplayFor(model => model.NomResto)</dd>
+    <dt>Spécialité</dt>
+    <dd>@Html.DisplayFor(model => model.Specialite)</dd>
+    <dt>Ville</dt>
+    <dd>@Html.DisplayFor(model => model.Ville)</dd>
+    <dt>Tél</dt>
+    <dd>@Html.DisplayFor(model => model.Tel)</dd>
+    <dt>Propriétaire</dt>
+    <dd>@Html.DisplayFor(model => model.LeProprio!.Nom)</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="CodeResto" />
+    <button type="submit">Supprimer</button>
+    <a asp-action="Index">Retour</a>
+</form>

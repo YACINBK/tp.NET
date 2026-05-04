@@ -1,0 +1,36 @@
+@model Appreciation
+
+@{
+    ViewData["Title"] = "Modifier appréciation";
+}
+
+<h1>Modifier appréciation</h1>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="Id" />
+    <div>
+        <label asp-for="NomPers"></label>
+        <input asp-for="NomPers" />
+        <span asp-validation-for="NomPers"></span>
+    </div>
+    <div>
+        <label asp-for="Commentaire"></label>
+        <textarea asp-for="Commentaire"></textarea>
+        <span asp-validation-for="Commentaire"></span>
+    </div>
+    <div>
+        <label asp-for="HotelId"></label>
+        <select asp-for="HotelId" asp-items="ViewBag.HotelId"></select>
+    </div>
+    <div>
+        <label asp-for="Note"></label>
+        <input asp-for="Note" />
+        <span asp-validation-for="Note"></span>
+    </div>
+    <button type="submit">Enregistrer</button>
+</form>
+
+<p>
+    <a asp-action="Index">Retour</a>
+</p>

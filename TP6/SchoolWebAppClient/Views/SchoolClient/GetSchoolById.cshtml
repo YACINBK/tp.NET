@@ -1,0 +1,27 @@
+@model SchoolClient
+
+@{
+    ViewData["Title"] = "Détails école";
+}
+
+<h1>Détails école</h1>
+
+<dl>
+    <dt>Nom</dt>
+    <dd>@Html.DisplayFor(model => model.Name)</dd>
+    <dt>Sections</dt>
+    <dd>@Html.DisplayFor(model => model.Sections)</dd>
+    <dt>Ville</dt>
+    <dd>@Html.DisplayFor(model => model.City)</dd>
+    <dt>Directeur</dt>
+    <dd>@Html.DisplayFor(model => model.Director)</dd>
+    <dt>Rating</dt>
+    <dd>@Html.DisplayFor(model => model.Rating)</dd>
+    <dt>WebSite</dt>
+    <dd>@Html.DisplayFor(model => model.WebSite)</dd>
+</dl>
+
+<p>
+    <a asp-action="EditSchool" asp-route-id="@Model.Id">Modifier</a>
+    <a asp-action="GetAllSchools">Retour</a>
+</p>
